@@ -11,13 +11,13 @@ const STEPS = [
   {
     title: 'Receba seus relatórios',
     description:
-      'Agende sua orientação com o nome da empresa. Receba seus relatórios em até 48 horas úteis.',
+      'Receba os relatórios personalizados da sua empresa em até 48 horas úteis.',
     Icon: FileText,
   },
   {
     title: 'Tudo pronto',
     description:
-      'Em 30 minutos, receba uma direção prática para saber o que ajustar primeiro de forma rápida.',
+      'Em 30 minutos, o especialista mostra de forma prática quais melhorias priorizar.',
     Icon: CheckCircle2,
   },
 ] as const;

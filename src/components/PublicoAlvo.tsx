@@ -38,38 +38,47 @@ interface SegmentoItem {
   label: string;
 }
 
-const SEGMENTOS_FILEIRAS: SegmentoItem[][] = [
-  [
-    { icon: '🍔', label: 'Restaurantes e lanchonetes' },
-    { icon: '🍕', label: 'Pizzarias' },
-    { icon: '☕', label: 'Cafeterias e padarias' },
-    { icon: '🦷', label: 'Clínicas odontológicas' },
-    { icon: '🩺', label: 'Médicos' },
-    { icon: '🧳', label: 'Empresas de turismo' },
-    { icon: '🧴', label: 'Clínicas de estética' },
-  ],
-  [
-    { icon: '🛋️', label: 'Lojas de móveis' },
-    { icon: '🔧', label: 'Oficinas mecânicas' },
-    { icon: '🚗', label: 'Automóveis' },
-    { icon: '👟', label: 'Roupas e calçados' },
-    { icon: '🔋', label: 'Mobilidade elétrica' },
-    { icon: '🧱', label: 'Materiais de construção' },
-    { icon: '🏨', label: 'Hotéis e pousadas' },
-  ],
-  [
-    { icon: '🔑', label: 'Chaveiros' },
-    { icon: '🚚', label: 'Guincho' },
-    { icon: '💇', label: 'Salões e barbearias' },
-    { icon: '🏠', label: 'Imobiliárias' },
-    { icon: '🚜', label: 'Aluguel de máquinas' },
-    { icon: '💎', label: 'Joalherias' },
-  ],
+const SEGMENTOS_OFICIAIS: SegmentoItem[] = [
+  { icon: '🍽️', label: 'Restaurante' },
+  { icon: '🍕', label: 'Pizzaria' },
+  { icon: '☕', label: 'Cafeteria e padaria' },
+  { icon: '🦷', label: 'Clínica odontológica' },
+  { icon: '🩺', label: 'Médicos' },
+  { icon: '🧳', label: 'Empresa de turismo' },
+  { icon: '🧴', label: 'Clínica de estética' },
+  { icon: '🛋️', label: 'Loja de móveis' },
+  { icon: '🔧', label: 'Oficina mecânica' },
+  { icon: '🚗', label: 'Concessionária' },
+  { icon: '🔋', label: 'Mobilidade elétrica' },
+  { icon: '🧱', label: 'Materiais de construção' },
+  { icon: '🏨', label: 'Hotel e pousada' },
+  { icon: '🔑', label: 'Chaveiro' },
+  { icon: '💇', label: 'Salão e barbearia' },
+  { icon: '🏠', label: 'Imobiliária' },
+  { icon: '🚜', label: 'Aluguel de máquinas' },
+  { icon: '💎', label: 'Joalheria' },
+  { icon: '🏪', label: 'Comércio local' },
+  { icon: '🛠️', label: 'Prestador de serviço' },
 ];
 
-const MARQUEE_SPEED_PX_PER_SEC = 40;
-const DEFAULT_DURATIONS = [68, 66, 52];
-const ROW_DELAYS = ['0s', '-7s', '-14s'];
+// Mobile (<= 767px): 10 linhas horizontais com 2 segmentos por linha
+const SEGMENTOS_MOBILE_FILEIRAS: SegmentoItem[][] = Array.from({ length: 10 }, (_, i) =>
+  SEGMENTOS_OFICIAIS.slice(i * 2, i * 2 + 2)
+);
+
+// Desktop (>= 768px): 6 linhas horizontais equilibradas (3 ou 4 segmentos por linha)
+const SEGMENTOS_DESKTOP_FILEIRAS: SegmentoItem[][] = [
+  SEGMENTOS_OFICIAIS.slice(0, 4),
+  SEGMENTOS_OFICIAIS.slice(4, 7),
+  SEGMENTOS_OFICIAIS.slice(7, 10),
+  SEGMENTOS_OFICIAIS.slice(10, 13),
+  SEGMENTOS_OFICIAIS.slice(13, 17),
+  SEGMENTOS_OFICIAIS.slice(17, 20),
+];
+
+const MOBILE_COPIES_PER_HALF = 4;
+const DESKTOP_COPIES_PER_HALF = 5;
+const MAX_SEQUENCE_DURATION_SEC = 6;
 
 const SegmentoPill: React.FC<{ item: SegmentoItem }> = ({ item }) => (
   <span className="inline-flex items-center shrink-0 whitespace-nowrap w-fit h-[38px] sm:h-[44px] px-3.5 sm:px-4 gap-2 sm:gap-2.5 rounded-full bg-white border border-neutral-200/90 shadow-[0_1px_3px_rgba(0,0,0,0.06)] text-[13px] sm:text-[14.5px] font-semibold text-[#374151] font-sans leading-none select-none">
@@ -80,29 +89,91 @@ const SegmentoPill: React.FC<{ item: SegmentoItem }> = ({ item }) => (
   </span>
 );
 
+interface MarqueeRowProps {
+  rowItems: SegmentoItem[];
+  rowIndex: number;
+  copiesPerHalf: number;
+  registerRef: (el: HTMLDivElement | null) => void;
+}
+
+const MarqueeRow: React.FC<MarqueeRowProps> = ({
+  rowItems,
+  rowIndex,
+  copiesPerHalf,
+  registerRef,
+}) => {
+  const totalCopies = copiesPerHalf * 2;
+  const defaultDuration = Number((copiesPerHalf * MAX_SEQUENCE_DURATION_SEC).toFixed(2));
+  const delaySec = -Number(((rowIndex * 1.35) % defaultDuration).toFixed(2));
+
+  return (
+    <div className="nanet-icp-row-viewport py-[2px]">
+      <div
+        ref={registerRef}
+        className="nanet-icp-track items-center"
+        style={{
+          animationDelay: `${delaySec}s`,
+          animationDirection: 'normal',
+          ['--nanet-icp-duration' as string]: `${defaultDuration}s`,
+        }}
+      >
+        {Array.from({ length: totalCopies }, (_, copyIndex) => (
+          <div
+            key={copyIndex}
+            aria-hidden={copyIndex > 0 ? true : undefined}
+            className="flex flex-nowrap shrink-0 items-center gap-2.5 sm:gap-3 pr-2.5 sm:pr-3 whitespace-nowrap"
+          >
+            {rowItems.map((item) => (
+              <SegmentoPill key={`${copyIndex}-${item.label}`} item={item} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const SegmentosMarquee: React.FC = () => {
-  const trackRefs = useRef<(HTMLDivElement | null)[]>([null, null, null]);
-  const lastDurationsRef = useRef<number[]>([...DEFAULT_DURATIONS]);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mobileTrackRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const desktopTrackRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const lastDurationsRef = useRef<Map<HTMLDivElement, number>>(new Map());
 
   useLayoutEffect(() => {
-    const syncDurations = () => {
-      // Leitura em lote para evitar reflows forçados intercalados com escrita
-      const updates: Array<{ el: HTMLDivElement; idx: number; duration: number }> = [];
-      SEGMENTOS_FILEIRAS.forEach((_, idx) => {
-        const trackEl = trackRefs.current[idx];
+    const syncGroupDurations = (
+      tracks: (HTMLDivElement | null)[],
+      copiesPerHalf: number
+    ) => {
+      const measured: Array<{ el: HTMLDivElement; halfWidth: number; seqWidth: number }> = [];
+
+      tracks.forEach((trackEl) => {
         if (!trackEl) return;
-        const halfWidth = trackEl.getBoundingClientRect().width / 2;
-        if (halfWidth <= 0) return;
-        const nextDuration = Number((halfWidth / MARQUEE_SPEED_PX_PER_SEC).toFixed(2));
-        if (Math.abs(nextDuration - lastDurationsRef.current[idx]) >= 0.5) {
-          updates.push({ el: trackEl, idx, duration: nextDuration });
-        }
+        const width = trackEl.getBoundingClientRect().width;
+        if (width <= 0) return;
+        const halfWidth = width / 2;
+        const seqWidth = halfWidth / copiesPerHalf;
+        measured.push({ el: trackEl, halfWidth, seqWidth });
       });
 
-      updates.forEach(({ el, idx, duration }) => {
-        lastDurationsRef.current[idx] = duration;
-        el.style.setProperty('--nanet-icp-duration', `${duration}s`);
+      if (measured.length === 0) return;
+
+      const maxSeqWidth = Math.max(...measured.map((item) => item.seqWidth));
+      const speedPxPerSec = maxSeqWidth / MAX_SEQUENCE_DURATION_SEC;
+      if (speedPxPerSec <= 0) return;
+
+      measured.forEach(({ el, halfWidth }) => {
+        const nextDuration = Number((halfWidth / speedPxPerSec).toFixed(3));
+        const prevDuration = lastDurationsRef.current.get(el);
+        if (prevDuration === undefined || Math.abs(nextDuration - prevDuration) >= 0.05) {
+          lastDurationsRef.current.set(el, nextDuration);
+          el.style.setProperty('--nanet-icp-duration', `${nextDuration}s`);
+        }
       });
+    };
+
+    const syncDurations = () => {
+      syncGroupDurations(mobileTrackRefs.current, MOBILE_COPIES_PER_HALF);
+      syncGroupDurations(desktopTrackRefs.current, DESKTOP_COPIES_PER_HALF);
     };
 
     syncDurations();
@@ -114,10 +185,8 @@ const SegmentosMarquee: React.FC = () => {
           })
         : null;
 
-    if (resizeObserver) {
-      trackRefs.current.forEach((el) => {
-        if (el) resizeObserver.observe(el);
-      });
+    if (resizeObserver && containerRef.current) {
+      resizeObserver.observe(containerRef.current);
     }
 
     if (typeof document !== 'undefined' && document.fonts?.ready) {
@@ -140,6 +209,7 @@ const SegmentosMarquee: React.FC = () => {
       </div>
 
       <div
+        ref={containerRef}
         className="relative w-full overflow-hidden py-1"
         aria-label="Segmentos atendidos pela Análise Algoritmo Mais"
       >
@@ -153,36 +223,33 @@ const SegmentosMarquee: React.FC = () => {
           className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 lg:w-24 bg-gradient-to-l from-white via-white/80 to-transparent z-10"
         />
 
-        <div className="flex flex-col gap-2.5 sm:gap-3">
-          {SEGMENTOS_FILEIRAS.map((rowItems, rowIndex) => (
-            <div
-              key={rowIndex}
-              className="nanet-icp-row-viewport py-0.5"
-            >
-              <div
-                ref={(el) => {
-                  trackRefs.current[rowIndex] = el;
-                }}
-                className="nanet-icp-track items-center"
-                style={{
-                  animationDelay: ROW_DELAYS[rowIndex],
-                  ['--nanet-icp-duration' as string]: `${DEFAULT_DURATIONS[rowIndex]}s`,
-                }}
-              >
-                {/* Metade A e Metade B idênticas (2 cópias por metade = 4 cópias totais) para loop -50% sem saltos nem vazios em qualquer resolução */}
-                {[0, 1, 2, 3].map((copyIndex) => (
-                  <div
-                    key={copyIndex}
-                    aria-hidden={copyIndex > 0 ? true : undefined}
-                    className="flex flex-nowrap shrink-0 items-center gap-2.5 sm:gap-3 pr-2.5 sm:pr-3 whitespace-nowrap"
-                  >
-                    {rowItems.map((item) => (
-                      <SegmentoPill key={`${copyIndex}-${item.label}`} item={item} />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
+        {/* Mobile (<= 767px): 10 linhas com 2 segmentos por linha, espaçamento vertical compacto (~6px) */}
+        <div className="flex flex-col gap-[2px] md:hidden" data-carousel-variant="mobile">
+          {SEGMENTOS_MOBILE_FILEIRAS.map((rowItems, rowIndex) => (
+            <MarqueeRow
+              key={`mobile-${rowIndex}`}
+              rowItems={rowItems}
+              rowIndex={rowIndex}
+              copiesPerHalf={MOBILE_COPIES_PER_HALF}
+              registerRef={(el) => {
+                mobileTrackRefs.current[rowIndex] = el;
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Desktop (>= 768px): 6 linhas com 3 ou 4 segmentos por linha, espaçamento vertical compacto (~8px) */}
+        <div className="hidden md:flex md:flex-col md:gap-[4px]" data-carousel-variant="desktop">
+          {SEGMENTOS_DESKTOP_FILEIRAS.map((rowItems, rowIndex) => (
+            <MarqueeRow
+              key={`desktop-${rowIndex}`}
+              rowItems={rowItems}
+              rowIndex={rowIndex}
+              copiesPerHalf={DESKTOP_COPIES_PER_HALF}
+              registerRef={(el) => {
+                desktopTrackRefs.current[rowIndex] = el;
+              }}
+            />
           ))}
         </div>
       </div>

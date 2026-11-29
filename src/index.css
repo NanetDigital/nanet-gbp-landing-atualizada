@@ -118,8 +118,14 @@
   white-space: nowrap;
   will-change: transform;
   animation-name: nanetIcpMarquee;
-  animation-duration: var(--nanet-icp-duration, 65s);
+  animation-duration: var(--nanet-icp-duration, 24s);
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nanet-icp-track {
+    animation-duration: calc(var(--nanet-icp-duration, 24s) + 20s);
+  }
 }
