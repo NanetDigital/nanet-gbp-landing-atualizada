@@ -10,22 +10,22 @@ interface BeneficioCard {
 const beneficiosCards: BeneficioCard[] = [
   {
     id: 'visibilidade',
-    text: 'Descobrir onde sua empresa pode ganhar mais visibilidade',
+    text: 'Ganhar mais visibilidade',
     icon: Eye,
   },
   {
     id: 'clientes',
-    text: 'Identificar melhorias para atrair mais clientes da região',
+    text: 'Atrair mais clientes da região',
     icon: Users,
   },
   {
     id: 'vendas',
-    text: 'Saber o que priorizar para buscar mais vendas',
+    text: 'Mais oportunidades de vendas',
     icon: TrendingUp,
   },
   {
     id: 'foco',
-    text: 'Evitar perder tempo e dinheiro com ajustes aleatórios',
+    text: 'Evitar perder tempo com ajustes aleatórios',
     icon: Target,
   },
 ];
