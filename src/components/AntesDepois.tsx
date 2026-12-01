@@ -37,9 +37,8 @@ export const AntesDepois: React.FC = () => {
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Headline definitiva sem subtítulo */}
         <div className="text-center max-w-[880px] mx-auto mb-10 sm:mb-12 lg:mb-14">
-          <h2 className="text-[24px] lg:text-[32px] font-bold tracking-tight font-sans leading-[1.25]">
-            <span className="text-[#171717]">Pare de perder clientes e dinheiro </span>
-            <span className="text-[#16A34A]">tentando melhorar seu Google no escuro.</span>
+          <h2 className="text-[24px] lg:text-[32px] font-bold tracking-tight text-[#171717] font-sans leading-[1.25]">
+            Pare de perder clientes e dinheiro
           </h2>
         </div>
 
