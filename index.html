@@ -16,7 +16,7 @@
       rel="preload"
       as="image"
       href="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png"
-      imagesrcset="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_400/v1792609276/Design_sem_nome_9_dhkgb6.png 400w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png 600w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_800/v1792609276/Design_sem_nome_9_dhkgb6.png 800w"
+      imagesrcset="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_400/v1792609276/Design_sem_nome_9_dhkgb6.png 400w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png 600w"
       imagesizes="(max-width: 640px) 358px, 395px"
       fetchpriority="high"
     />
@@ -25,15 +25,6 @@
         position: relative;
         border-radius: 1rem;
         overflow: hidden;
-        isolation: isolate;
-        transform: translateZ(0);
-        -webkit-transform: translateZ(0);
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        -webkit-mask-image: -webkit-radial-gradient(white, black);
-        mask-image: radial-gradient(white, black);
-        clip-path: inset(0 round 1rem);
-        -webkit-clip-path: inset(0 round 1rem);
       }
       .hero-image-el {
         display: block;
@@ -41,14 +32,6 @@
         height: 100%;
         object-fit: contain;
         border-radius: 1rem;
-        transform: translateZ(0);
-        -webkit-transform: translateZ(0);
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        -webkit-mask-image: -webkit-radial-gradient(white, black);
-        mask-image: radial-gradient(white, black);
-        clip-path: inset(0 round 1rem);
-        -webkit-clip-path: inset(0 round 1rem);
       }
     </style>
     <!-- Google Fonts: Inter (only active weights 400-700) loaded asynchronously -->
@@ -98,10 +81,11 @@
         alt=""
       />
     </noscript>
-    <div id="root">
-      <!-- Critical Above-the-Fold Content pre-rendered for immediate LCP/FCP on mobile -->
-      <section
-        id="hero"
+    <div class="min-h-screen bg-white text-[#171717] selection:bg-neutral-200 font-sans antialiased">
+      <main class="w-full">
+        <!-- Critical Above-the-Fold Hero rendered once and preserved across React mount -->
+        <section
+          id="hero"
         aria-label="Análise Estratégica da Empresa - Nanet Digital"
         class="w-full pt-7 pb-10 sm:pt-8 sm:pb-12 lg:pt-8 lg:pb-10 xl:pt-9 xl:pb-12 bg-[#121318] border-b border-white/10 overflow-hidden"
       >
@@ -148,11 +132,11 @@
             <!-- COLUNA DA IMAGEM LCP (Pesquisa no Google no Celular) -->
             <div class="flex flex-col items-center justify-center">
               <div class="w-full max-w-[358px] md:max-w-[392px] lg:max-w-[395px] mx-auto flex items-center justify-center">
-                <div class="w-full aspect-square drop-shadow-xl lg:drop-shadow-2xl flex items-center justify-center">
+                <div class="w-full aspect-square rounded-2xl shadow-xl lg:shadow-2xl flex items-center justify-center">
                   <div class="hero-image-wrapper w-full h-full rounded-2xl overflow-hidden">
                     <img
                       src="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png"
-                      srcset="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_400/v1792609276/Design_sem_nome_9_dhkgb6.png 400w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png 600w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_800/v1792609276/Design_sem_nome_9_dhkgb6.png 800w"
+                      srcset="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_400/v1792609276/Design_sem_nome_9_dhkgb6.png 400w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png 600w"
                       sizes="(max-width: 640px) 358px, 395px"
                       alt="Pesquisa de empresa no Google Maps no celular"
                       width="500"
@@ -171,6 +155,8 @@
 
         </div>
       </section>
+      <div id="root"></div>
+      </main>
     </div>
     <!-- Early parameter preservation for pre-rendered links before React hydrates (Strictly allowlisted) -->
     <script>

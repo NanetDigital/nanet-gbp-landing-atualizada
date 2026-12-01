@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { Hero } from './components/Hero';
 
 // Code-splitting below-the-fold components to reduce initial JS execution and bundle size
@@ -21,8 +21,25 @@ const Garantia = lazy(() => import('./components/Garantia').then(m => ({ default
 const FAQ = lazy(() => import('./components/FAQ').then(m => ({ default: m.FAQ })));
 const Rodape = lazy(() => import('./components/Rodape').then(m => ({ default: m.Rodape })));
 
+function hasPrerenderedHeroOutsideRoot(): boolean {
+  if (typeof document === 'undefined') return false;
+  const heroEl = document.getElementById('hero');
+  const rootEl = document.getElementById('root');
+  return Boolean(heroEl && rootEl && !rootEl.contains(heroEl));
+}
+
+function OportunidadeMountWatcher({ onMount }: { onMount: () => void }) {
+  useEffect(() => {
+    onMount();
+  }, [onMount]);
+
+  return <Oportunidade />;
+}
+
 export default function App() {
-  
+  const [hasStaticHero] = useState<boolean>(hasPrerenderedHeroOutsideRoot);
+  const [oportunidadeMounted, setOportunidadeMounted] = useState<boolean>(false);
+
   // Estado para carregamento progressivo das seções mais profundas da página
   const [loadRemainingSections, setLoadRemainingSections] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -31,6 +48,9 @@ export default function App() {
   });
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const handleOportunidadeMount = useCallback(() => {
+    setOportunidadeMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -90,27 +110,31 @@ export default function App() {
     window.addEventListener('keydown', triggerRemaining, { passive: true, once: true });
     window.addEventListener('pointerdown', triggerRemaining, { passive: true, once: true });
 
-    // 2. Disparo por aproximação visual via IntersectionObserver (1000px antes das seções profundas)
-    if (typeof IntersectionObserver !== 'undefined' && sentinelRef.current) {
+    // 2. Disparo por aproximação visual via IntersectionObserver somente após Oportunidade montar
+    if (oportunidadeMounted && typeof IntersectionObserver !== 'undefined' && sentinelRef.current) {
       observer = new IntersectionObserver(
         (entries) => {
           if (entries.some((entry) => entry.isIntersecting)) {
             triggerRemaining();
           }
         },
-        { rootMargin: '1000px 0px' }
+        { rootMargin: '400px 0px' }
       );
       observer.observe(sentinelRef.current);
     }
 
-    // 3. Fallback ocioso seguro: pós-carregamento inicial sem disputa de banda com a primeira dobra
+    // 3. Fallback ocioso seguro: pós-carregamento inicial sem disputa de banda/CPU com a primeira dobra
     const scheduleIdle = () => {
       if (triggered) return;
-      if ('requestIdleCallback' in window) {
-        idleId = (window as any).requestIdleCallback(triggerRemaining, { timeout: 4500 });
-      } else {
-        timeoutId = setTimeout(triggerRemaining, 4000) as unknown as number;
-      }
+      timeoutId = setTimeout(() => {
+        timeoutId = null;
+        if (triggered) return;
+        if ('requestIdleCallback' in window) {
+          idleId = (window as any).requestIdleCallback(triggerRemaining, { timeout: 2500 });
+        } else {
+          triggerRemaining();
+        }
+      }, 2000) as unknown as number;
     };
 
     if (document.readyState === 'complete') {
@@ -120,63 +144,72 @@ export default function App() {
     }
 
     return cleanup;
-  }, [loadRemainingSections]);
+  }, [loadRemainingSections, oportunidadeMounted]);
+
+  const belowHeroContent = (
+    <>
+      {/* 2. Oportunidade (Demonstração, Avaliações, Entregáveis, Bônus) carregado logo abaixo */}
+      <Suspense fallback={<div className="min-h-[900px] bg-white" aria-hidden="true" />}>
+        <OportunidadeMountWatcher onMount={handleOportunidadeMount} />
+      </Suspense>
+
+      {/* Marcador sentinel para antecipar carregamento das seções profundas por proximidade de rolagem */}
+      <div ref={sentinelRef} className="w-full h-px pointer-events-none" aria-hidden="true" />
+
+      {/* 3. Seções mais profundas da página, carregadas progressivamente */}
+      {loadRemainingSections && (
+        <Suspense fallback={null}>
+          {/* Antes x Depois */}
+          <AntesDepois />
+
+          {/* Apresentação detalhada dos entregáveis */}
+          <EntregaveisAnalise />
+
+          {/* Bônus incluso */}
+          <BonusChecklist />
+
+          {/* Qualificação de Público: Para quem é */}
+          <PublicoAlvo />
+
+          {/* Faixa de transição entre Público-Alvo e Oferta */}
+          <FaixaTransicaoOferta />
+
+          {/* 4. Oferta: SUA ANÁLISE ESTRATÉGICA COMPLETA */}
+          <Oferta />
+
+          {/* Nova Seção: Depois da compra, é simples */}
+          <DepoisDaCompra />
+
+          {/* Nova Seção: Garantia sem risco */}
+          <Garantia />
+
+          {/* Autoridade: Quem está por trás da sua análise */}
+          <Autoridade />
+
+          {/* Segundo Pré-checkout idêntico ao original */}
+          <SegundoPreCheckout />
+
+          {/* Perguntas Frequentes */}
+          <FAQ />
+
+          {/* Rodapé */}
+          <Rodape />
+        </Suspense>
+      )}
+    </>
+  );
+
+  if (hasStaticHero) {
+    return belowHeroContent;
+  }
 
   return (
     <div className="min-h-screen bg-white text-[#171717] selection:bg-neutral-200 font-sans antialiased">
       {/* Main Container rendering all production components */}
       <main className="w-full">
-        {/* 1. Hero - Crítico e síncrono para entrega instantânea do LCP */}
+        {/* 1. Hero - Fallback caso renderizado sem Hero pré-renderizado no index.html */}
         <Hero />
-
-        {/* 2. Oportunidade (Demonstração, Avaliações, Entregáveis, Bônus) carregado logo abaixo */}
-        <Suspense fallback={null}>
-          <Oportunidade />
-        </Suspense>
-
-        {/* Marcador sentinel para antecipar carregamento das seções profundas por proximidade de rolagem */}
-        <div ref={sentinelRef} className="w-full h-px pointer-events-none" aria-hidden="true" />
-
-        {/* 3. Seções mais profundas da página, carregadas progressivamente */}
-        {loadRemainingSections && (
-          <Suspense fallback={null}>
-            {/* Antes x Depois */}
-            <AntesDepois />
-
-            {/* Apresentação detalhada dos entregáveis */}
-            <EntregaveisAnalise />
-
-            {/* Bônus incluso */}
-            <BonusChecklist />
-
-            {/* Qualificação de Público: Para quem é */}
-            <PublicoAlvo />
-
-            {/* Faixa de transição entre Público-Alvo e Oferta */}
-            <FaixaTransicaoOferta />
-
-            {/* 4. Oferta: SUA ANÁLISE ESTRATÉGICA COMPLETA */}
-            <Oferta />
-
-            {/* Nova Seção: Depois da compra, é simples */}
-            <DepoisDaCompra />
-
-            {/* Nova Seção: Garantia sem risco */}
-            <Garantia />
-
-            {/* Autoridade: Quem está por trás da sua análise */}
-            <Autoridade />
-
-            {/* Segundo Pré-checkout idêntico ao original */}
-            <SegundoPreCheckout />
-
-            {/* Perguntas Frequentes */}
-            <FAQ />
-
-            {/* Rodapé */}
-            <Rodape />
-          </Suspense>
-        )}
+        {belowHeroContent}
       </main>
     </div>
   );

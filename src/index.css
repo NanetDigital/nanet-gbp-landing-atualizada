@@ -45,20 +45,11 @@
   will-change: transform;
 }
 
-/* Safari / iOS Hero image rounded border clipping */
+/* Hero image clean rounded border clipping without offscreen mask/clip compositing */
 .hero-image-wrapper {
   position: relative;
   border-radius: 1rem;
   overflow: hidden;
-  isolation: isolate;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  mask-image: radial-gradient(white, black);
-  clip-path: inset(0 round 1rem);
-  -webkit-clip-path: inset(0 round 1rem);
 }
 
 .hero-image-el {
@@ -67,14 +58,6 @@
   height: 100%;
   object-fit: contain;
   border-radius: 1rem;
-  transform: translateZ(0);
-  -webkit-transform: translateZ(0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-  mask-image: radial-gradient(white, black);
-  clip-path: inset(0 round 1rem);
-  -webkit-clip-path: inset(0 round 1rem);
 }
 
 @keyframes nanetGentleFloat {

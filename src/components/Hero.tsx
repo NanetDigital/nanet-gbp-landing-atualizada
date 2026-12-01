@@ -44,11 +44,11 @@ export const Hero: React.FC = () => {
           {/* COLUNA DA IMAGEM LCP (Pesquisa no Google no Celular) */}
           <div className="flex flex-col items-center justify-center">
             <div className="w-full max-w-[358px] md:max-w-[392px] lg:max-w-[395px] mx-auto flex items-center justify-center">
-              <div className="w-full aspect-square drop-shadow-xl lg:drop-shadow-2xl flex items-center justify-center">
+              <div className="w-full aspect-square rounded-2xl shadow-xl lg:shadow-2xl flex items-center justify-center">
                 <div className="hero-image-wrapper w-full h-full rounded-2xl overflow-hidden">
                   <img
                     src="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png"
-                    srcSet="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_400/v1792609276/Design_sem_nome_9_dhkgb6.png 400w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png 600w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_800/v1792609276/Design_sem_nome_9_dhkgb6.png 800w"
+                    srcSet="https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_400/v1792609276/Design_sem_nome_9_dhkgb6.png 400w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_600/v1792609276/Design_sem_nome_9_dhkgb6.png 600w"
                     sizes="(max-width: 640px) 358px, 395px"
                     alt="Pesquisa de empresa no Google Maps no celular"
                     width={500}

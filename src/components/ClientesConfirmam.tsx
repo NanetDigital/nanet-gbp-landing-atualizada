@@ -13,35 +13,35 @@ const depoimentos: DepoimentoItem[] = [
     id: 'thalita',
     autor: 'Thalita Traspadini Modolo',
     image: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497189/1_Thalita_yqoexh.jpg',
-    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497189/1_Thalita_yqoexh.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497189/1_Thalita_yqoexh.jpg 640w',
+    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497189/1_Thalita_yqoexh.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497189/1_Thalita_yqoexh.jpg 480w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497189/1_Thalita_yqoexh.jpg 640w',
     alt: 'Depoimento de Thalita Traspadini Modolo - Avaliação de cliente da Nanet Digital',
   },
   {
     id: 'helder',
     autor: 'Helder',
     image: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791499396/Cards_de_depoimentos_da_Nanet_Digital_1_a9ia03.jpg',
-    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791499396/Cards_de_depoimentos_da_Nanet_Digital_1_a9ia03.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791499396/Cards_de_depoimentos_da_Nanet_Digital_1_a9ia03.jpg 640w',
+    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791499396/Cards_de_depoimentos_da_Nanet_Digital_1_a9ia03.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791499396/Cards_de_depoimentos_da_Nanet_Digital_1_a9ia03.jpg 480w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791499396/Cards_de_depoimentos_da_Nanet_Digital_1_a9ia03.jpg 640w',
     alt: 'Depoimento de Helder - Avaliação de cliente da Nanet Digital',
   },
   {
     id: 'saren',
     autor: 'Empório Saren',
     image: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497710/Cards_de_depoimentos_da_Nanet_Digital_cya3gs.jpg',
-    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497710/Cards_de_depoimentos_da_Nanet_Digital_cya3gs.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497710/Cards_de_depoimentos_da_Nanet_Digital_cya3gs.jpg 640w',
+    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497710/Cards_de_depoimentos_da_Nanet_Digital_cya3gs.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497710/Cards_de_depoimentos_da_Nanet_Digital_cya3gs.jpg 480w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497710/Cards_de_depoimentos_da_Nanet_Digital_cya3gs.jpg 640w',
     alt: 'Depoimento do Empório Saren - Avaliação de cliente da Nanet Digital',
   },
   {
     id: 'erik',
     autor: 'Erik',
     image: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497189/4_Erik_o5bfk8.jpg',
-    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497189/4_Erik_o5bfk8.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497189/4_Erik_o5bfk8.jpg 640w',
+    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497189/4_Erik_o5bfk8.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497189/4_Erik_o5bfk8.jpg 480w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497189/4_Erik_o5bfk8.jpg 640w',
     alt: 'Depoimento de Erik - Avaliação de cliente da Nanet Digital',
   },
   {
     id: 'cleiton',
     autor: 'Cleiton de Souza Porto',
     image: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497189/6_Cleiton_rv4uhk.jpg',
-    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497189/6_Cleiton_rv4uhk.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497189/6_Cleiton_rv4uhk.jpg 640w',
+    srcSet: 'https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_360/v1791497189/6_Cleiton_rv4uhk.jpg 360w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_480/v1791497189/6_Cleiton_rv4uhk.jpg 480w, https://res.cloudinary.com/nds7zozp/image/upload/f_auto,q_auto,w_640/v1791497189/6_Cleiton_rv4uhk.jpg 640w',
     alt: 'Depoimento de Cleiton de Souza Porto - Avaliação de cliente da Nanet Digital',
   },
 ];
@@ -294,36 +294,42 @@ export const ClientesConfirmam: React.FC = () => {
     animationFrameIdRef.current = requestAnimationFrame(step);
   }, []);
 
-  // Ciclo de vida: medição sem reflows desnecessários e rAF ativo apenas quando próximo ou visível na viewport
+  // Ciclo de vida: medição sem reflows desnecessários e rAF ativo apenas quando a faixa de cards estiver visível na viewport
   useEffect(() => {
-    updateDimensions();
-
     if (typeof window === 'undefined') return;
 
+    const initialMeasureRaf = requestAnimationFrame(() => {
+      updateDimensions();
+    });
+
+    const observeTarget = containerRef.current || sectionRef.current;
     let visibilityObserver: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== 'undefined' && sectionRef.current) {
+    if (typeof IntersectionObserver !== 'undefined' && observeTarget) {
       isInViewRef.current = false;
       visibilityObserver = new IntersectionObserver(
         (entries) => {
           const visible = entries.some((entry) => entry.isIntersecting);
           isInViewRef.current = visible;
           if (visible) {
+            updateDimensions();
             startLoop();
           } else {
             stopLoop();
           }
         },
-        { rootMargin: '250px 0px' }
+        { rootMargin: '80px 0px' }
       );
-      visibilityObserver.observe(sectionRef.current);
+      visibilityObserver.observe(observeTarget);
     } else {
       isInViewRef.current = true;
       startLoop();
     }
 
-    // Observador de redimensionamento dos cards para adaptação fluida
+    // Observador de redimensionamento dos cards para adaptação fluida apenas quando necessário
     const resizeObserver = new ResizeObserver(() => {
-      updateDimensions();
+      if (isInViewRef.current) {
+        updateDimensions();
+      }
     });
 
     if (firstSeqRef.current) {
@@ -340,6 +346,7 @@ export const ClientesConfirmam: React.FC = () => {
     window.addEventListener('orientationchange', handleResize, { passive: true });
 
     return () => {
+      cancelAnimationFrame(initialMeasureRaf);
       stopLoop();
       if (visibilityObserver) {
         visibilityObserver.disconnect();
