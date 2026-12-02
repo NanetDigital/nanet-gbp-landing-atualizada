@@ -28,8 +28,8 @@ export const Hero: React.FC = () => {
 
             {/* 1. Headline Principal */}
             <div className="px-1 lg:px-0">
-              <h1 className="text-[25px] sm:text-[28px] lg:text-[32px] xl:text-[36px] font-bold tracking-tight text-white leading-[1.2] font-sans text-center lg:text-left">
-                Sua empresa pode estar perdendo clientes para concorrentes no Google
+              <h1 className="text-[25px] sm:text-[28px] lg:text-[32px] xl:text-[36px] font-normal tracking-tight text-white leading-[1.2] font-sans text-center lg:text-left">
+                Melhore sua empresa no Google em poucos dias e <strong className="font-bold">venda mais sem pagar anúncios</strong>
               </h1>
             </div>
 
