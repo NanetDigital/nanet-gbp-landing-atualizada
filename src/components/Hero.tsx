@@ -35,8 +35,8 @@ export const Hero: React.FC = () => {
 
             {/* 2. Subheadline */}
             <div className="px-2 lg:px-0 max-w-[440px] lg:max-w-xl mx-auto lg:mx-0">
-              <p className="text-[18px] lg:text-[19px] xl:text-[20px] text-gray-300 font-sans leading-[1.45] sm:leading-relaxed">
-                Descubra o que melhorar no seu Google Meu Negócio para <strong className="font-bold text-white">aumentar sua visibilidade</strong>, <strong className="font-bold text-white">atrair mais clientes</strong> e <strong className="font-bold text-white">vender mais</strong>, sem depender de anúncios pagos
+              <p className="text-[18px] lg:text-[19px] xl:text-[20px] font-normal text-gray-300 font-sans leading-[1.45] sm:leading-relaxed">
+                Seja encontrado por mais clientes, escolhido no lugar dos concorrentes e aumente seus lucros
               </p>
             </div>
           </div>
