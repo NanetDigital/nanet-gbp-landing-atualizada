@@ -17,7 +17,7 @@ const STEPS = [
   {
     title: 'Tudo pronto',
     description:
-      'Em 30 minutos, o especialista mostra de forma prática quais melhorias priorizar.',
+      'Em 30 minutos, o especialista mostra de forma prática como ajustar as melhorias.',
     Icon: CheckCircle2,
   },
 ] as const;
